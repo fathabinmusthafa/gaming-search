@@ -1,0 +1,6 @@
+{
+  "name": "PulseBar — Audio Search Waveform",
+  "description": "Interactive app search bar featuring a real-time dot-matrix spectrum audio waveform with live microphone input and voice search.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
