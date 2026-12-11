@@ -192,6 +192,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
     <article className="flex flex-col gap-3">
       <div
         ref={barRef}
+        data-fire-area
         onPointerEnter={(e) => {
           updatePointer(e.clientX, e.clientY);
           pointerRef.current.hovering = true;
@@ -208,7 +209,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
           pointerRef.current.hovering = false;
           setHovered(false);
         }}
-        className={`relative overflow-hidden rounded-[24px] arena-surface border transition-colors duration-200 ${
+        className={`relative overflow-hidden rounded-[24px] arena-surface fire-area border transition-colors duration-200 ${
           isSelected
             ? 'border-amber-400/50'
             : 'border-white/[0.09] hover:border-amber-300/30'
@@ -225,42 +226,31 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
           }}
         />
 
-        <div className={`relative z-10 px-6 ${isAgent ? 'pt-5 pb-2 text-center' : 'pt-5 pb-2'}`}>
-          <p
-            className={`text-[15px] leading-snug tracking-[-0.01em] ${
-              item.sampleText.startsWith('Move') ||
-              item.sampleText.startsWith('Hover') ||
-              item.sampleText.startsWith('Sweep')
-                ? 'text-[#7B8190]'
-                : 'text-[#ECEEF2] max-w-[320px] mx-auto'
-            }`}
-          >
-            {item.sampleText}
-          </p>
-        </div>
+        <div className="relative z-20 flex items-center justify-between gap-2 px-4 pt-3.5 pb-1">
+          <div className="flex items-center gap-2 min-w-0">
+            {isAgent ? (
+              <button
+                type="button"
+                onClick={() => onSelectForMain(item)}
+                className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-[#1E222B]/90 hover:bg-[#282D38] border border-white/[0.09] text-[12px] font-medium text-[#ECEEF2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Arena</span>
+                <ChevronDown className="w-3 h-3 text-[#9CA3AF]" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onSelectForMain(item)}
+                aria-label={`Apply ${item.name} to main search bar`}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1E222B]/90 hover:bg-[#282D38] border border-white/[0.09] text-[#ECEEF2] transition-colors shrink-0 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            )}
+            <p className="text-[13px] text-[#9CA3AF] truncate">{item.sampleText}</p>
+          </div>
 
-        <div className="relative z-20 flex items-center justify-between px-5 pb-4 pt-1">
-          {isAgent ? (
-            <button
-              type="button"
-              onClick={() => onSelectForMain(item)}
-              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-[#1E222B] hover:bg-[#282D38] border border-white/[0.09] text-[13px] font-medium text-[#ECEEF2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Arena</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#9CA3AF]" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onSelectForMain(item)}
-              aria-label={`Apply ${item.name} to main search bar`}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1E222B] hover:bg-[#282D38] border border-white/[0.09] text-[#ECEEF2] transition-colors cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-          )}
-
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -268,21 +258,21 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
                 onToggleCardMic(item);
               }}
               aria-label={`Toggle combat audio preview for ${item.name}`}
-              className={`inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors cursor-pointer ${
                 cardListening
                   ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/55'
-                  : 'bg-[#1E222B] hover:bg-[#282D38] border border-white/[0.09] text-[#ECEEF2]'
+                  : 'bg-[#1E222B]/90 hover:bg-[#282D38] border border-white/[0.09] text-[#ECEEF2]'
               }`}
             >
-              <Mic className="w-4 h-4" />
+              <Mic className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={() => setCardListening(false)}
               aria-label={`Stop ${item.name} preview`}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1E222B] hover:bg-[#282D38] border border-white/[0.09] text-[#ECEEF2] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1E222B]/90 hover:bg-[#282D38] border border-white/[0.09] text-[#ECEEF2] transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -294,7 +284,9 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
           variation={item.id}
           intensity={intensity}
           speed={speed}
-          className="absolute inset-0 z-0"
+          fighterScale={1.18}
+          groundOffset={16}
+          className="absolute inset-0 z-10"
         />
       </div>
 

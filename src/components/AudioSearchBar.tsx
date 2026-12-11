@@ -91,6 +91,7 @@ export const AudioSearchBar: React.FC<AudioSearchBarProps> = ({
     <div ref={containerRef} className="relative w-full max-w-[620px] mx-auto">
       <div
         ref={barRef}
+        data-fire-area
         onPointerEnter={(e) => {
           updatePointerCoords(e.clientX, e.clientY);
           pointerRef.current.hovering = true;
@@ -107,7 +108,7 @@ export const AudioSearchBar: React.FC<AudioSearchBarProps> = ({
           pointerRef.current.hovering = false;
           setIsHovered(false);
         }}
-        className={`relative overflow-hidden rounded-[24px] arena-surface border transition-colors duration-200 shadow-[0_26px_65px_-16px_rgba(0,0,0,0.92)] ${
+        className={`relative overflow-hidden rounded-[24px] arena-surface fire-area border transition-colors duration-200 shadow-[0_26px_65px_-16px_rgba(0,0,0,0.92)] ${
           isListening
             ? 'border-amber-400/55'
             : isHovered
@@ -210,7 +211,7 @@ export const AudioSearchBar: React.FC<AudioSearchBarProps> = ({
           </div>
         </div>
 
-        {/* Full-frame two-corner shooting duel canvas */}
+        {/* Full-frame two-corner 3D shooting duel canvas */}
         <DotMatrixWaveform
           sampleSpectrum={sampleSpectrum}
           active={isDuelVisible}
@@ -218,6 +219,8 @@ export const AudioSearchBar: React.FC<AudioSearchBarProps> = ({
           variation={variation}
           intensity={(isAgentLayout ? 0.95 : 1.05) * intensity}
           speed={speed}
+          fighterScale={1.08}
+          groundOffset={58}
           className="absolute inset-0 z-0"
         />
       </div>
